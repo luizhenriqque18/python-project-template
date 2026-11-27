@@ -63,8 +63,14 @@ def test_profiles_render_valid_configuration(source, tmp_path, profile, mode):
     assert project["project"]["name"] == "example-app"
     assert project["project"]["requires-python"] == ">=3.12"
     required = project["tool"]["uv"]["required-environments"]
-    assert "sys_platform == 'win32' and platform_machine == 'AMD64'" in required
-    assert "sys_platform == 'linux' and platform_machine == 'x86_64'" in required
+    assert (
+        "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.12'"
+        in required
+    )
+    assert (
+        "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.12'"
+        in required
+    )
     workflow = yaml.load(
         (base / ".github/workflows/ci.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader
     )
@@ -102,7 +108,12 @@ def test_adoption_preserves_existing_code_config_and_secrets(source, tmp_path):
     run_copy(
         str(source),
         destination,
-        data={"mode": "adopt", "package_name": "existing_app"},
+        data={
+            "mode": "adopt",
+            "package_name": "existing_app",
+            "python_version": "3.10",
+            "ci_platform": "windows-latest",
+        },
         defaults=True,
         quiet=True,
     )
@@ -110,6 +121,12 @@ def test_adoption_preserves_existing_code_config_and_secrets(source, tmp_path):
         assert (destination / name).read_bytes() == content
     assert (destination / ".project-standard/AGENTS.md").is_file()
     assert not (destination / ".github").exists()
+    project = tomllib.loads(
+        (destination / ".project-standard/pyproject.toml").read_text(encoding="utf-8")
+    )
+    assert project["tool"]["uv"]["required-environments"] == [
+        "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.10'"
+    ]
 
 
 @pytest.mark.parametrize("name", ["../escape", "class", "with-dash", "café", "UpperCase"])
