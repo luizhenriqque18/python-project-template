@@ -63,7 +63,7 @@ def main() -> None:
         for arguments in (
             ["ruff", "check", "."],
             ["ruff", "format", "--check", "."],
-            ["pytest", "tests/"],
+            ["python", "-m", "pytest", "tests/"],
         ):
             run(["uv", "run", "--no-sync", *arguments], destination, env)
         run(["uv", "build", "--wheel", "--out-dir", ".cache/dist"], destination, env)
