@@ -9,8 +9,8 @@
 - Correção identificada ao adotar o padrão em um projeto existente com CUDA.
 - Arquivos gerados sem linhas vazias excedentes no fim, compatíveis com git diff --check.
   O teste de atualização agora verifica esse contrato antes de cada commit.
-- O smoke executa pytest pelo interpretador do ambiente para reduzir dependência
-  de shims de executáveis na validação local do Windows.
+- O smoke executa pytest e o ponto de entrada instalado da CLI pelo interpretador
+  do ambiente, sem depender de shims de executáveis na validação local do Windows.
 
 ## 0.1.0 — 2026-11-26
 

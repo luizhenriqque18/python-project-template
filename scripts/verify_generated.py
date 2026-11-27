@@ -79,7 +79,17 @@ def main() -> None:
             env,
         )
         if profile == "cli":
-            run(["uv", "run", "--no-sync", "sample-cli", "--help"], destination, env)
+            entrypoint = (
+                "from importlib.metadata import distribution; "
+                "entry = next(e for e in distribution('sample-cli').entry_points "
+                "if e.group == 'console_scripts' and e.name == 'sample-cli'); "
+                "raise SystemExit(entry.load()())"
+            )
+            run(
+                ["uv", "run", "--no-sync", "python", "-I", "-c", entrypoint, "--help"],
+                destination,
+                env,
+            )
         print(f"Perfil {profile}: lock, instalação, lint, testes e wheel aprovados.", flush=True)
     print(f"Artefatos de validação: {work}")
 
