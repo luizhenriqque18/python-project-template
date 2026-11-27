@@ -1,0 +1,46 @@
+_min_copier_version: "9.19.1"
+_subdirectory: "templates/[[ mode ]]"
+_answers_file: .copier-answers.python-standard.yml
+_envops:
+  variable_start_string: "[["
+  variable_end_string: "]]"
+  keep_trailing_newline: true
+
+mode:
+  type: str
+  help: "Novo projeto ou base de referência para adoção?"
+  default: new
+  choices: [new, adopt]
+project_name:
+  type: str
+  help: "Nome legível do projeto"
+  default: Meu projeto
+package_name:
+  type: str
+  help: "Pacote Python (minúsculas ASCII e underscores)"
+  default: "[[ project_name.lower().replace('-', '_').replace(' ', '_') ]]"
+  validator: >-
+    {% if not package_name.isascii() or not package_name.isidentifier() or not package_name.islower() or package_name in ['class','def','return','import','from','for','while','if','else','elif','try','except','finally','with','as','async','await','lambda','pass','raise','yield','global','nonlocal','assert','del','in','is','not','and','or','break','continue'] %}Informe um identificador Python ASCII válido, sem palavras reservadas.{% endif %}
+distribution_name:
+  type: str
+  when: false
+  default: "[[ package_name.replace('_', '-') ]]"
+description:
+  type: str
+  default: Projeto Python com qualidade automatizada
+profile:
+  type: str
+  help: "Perfil inicial (IA não impõe provedor ou SDK)"
+  default: base
+  choices: [base, cli, api, ai]
+python_version:
+  type: str
+  help: "Python mínimo suportado; preserve o mínimo de projetos existentes"
+  default: "3.12"
+  choices: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+ci_platform:
+  type: str
+  default: both
+  choices: [both, ubuntu-latest, windows-latest]
+_message_after_copy: |
+  {% if mode == 'new' %}Execute uv lock, uv sync --locked --extra dev e as verificações descritas no README. Versione uv.lock antes do primeiro push.{% else %}A referência foi gerada em .project-standard/. Revise e concilie os arquivos com o projeto real antes de ativar o CI; veja o guia de adoção do template.{% endif %}

@@ -1,0 +1,10 @@
+"""Aplicação HTTP inicial; regras de negócio devem ficar fora das rotas."""
+
+from fastapi import FastAPI
+
+app = FastAPI(title=[[ project_name | to_json ]])
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}

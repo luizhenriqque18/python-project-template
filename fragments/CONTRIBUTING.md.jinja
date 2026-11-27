@@ -1,0 +1,34 @@
+# Contribuindo com [[ project_name ]]
+
+## Preparação
+
+Use Python [[ python_version ]]+ e uv. Depois de gerar o projeto, execute:
+
+```sh
+uv lock
+uv sync --locked --extra dev
+```
+
+Versione uv.lock antes do primeiro push. Nas instalações seguintes, use somente
+uv sync --locked --extra dev. As versões de ferramentas vêm do lockfile.
+
+## Verificação
+
+```sh
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest tests/
+uv build --wheel --out-dir .cache/dist
+```
+
+Para corrigir localmente, use uv run ruff check . --fix e uv run ruff format .
+O CI verifica sem modificar arquivos. Testes devem cobrir comportamento observável;
+não use serviços pagos ou dados reais para verificar o scaffold.
+
+## Estrutura
+
+Código em src/[[ package_name ]], testes em tests, documentação em docs.
+Crie assets e scripts somente se necessários. Caches ficam em .cache; dados locais
+em var e credenciais em .env, sempre ignorados. Não crie diretórios vazios por convenção.
+
+Consulte AGENTS.md e docs/development-workflow.md para commits e releases.

@@ -1,0 +1,24 @@
+# Instruções para agentes — [[ project_name ]]
+
+Leia CONTRIBUTING.md e docs/development-workflow.md antes de alterações.
+Pedidos explícitos do usuário prevalecem sobre estas convenções.
+
+- Comunique-se em português e explique as etapas de mudanças relevantes.
+- Confira git status; preserve alterações existentes e regras específicas do projeto.
+- Código em src/[[ package_name ]], testes em tests e documentação em docs.
+  Não espalhe novos módulos na raiz. Use .cache para temporários e var para dados locais.
+- Não versione .env, credenciais ou dados reais. Testes usam dados sintéticos e
+  provedores simulados quando houver rede, áudio ou serviços pagos.
+- Instale com uv sync --locked --extra dev. Verifique uv run ruff check . e
+  uv run ruff format --check .; teste o comportamento afetado antes de cada commit.
+- Registre cada melhoria lógica validada em um commit próprio, com documentação.
+  Use feat:, fix:, refactor:, ci:, docs: ou chore: conforme o conteúdo.
+- Antes de release, execute uv run pytest tests/ e uv build --wheel --out-dir .cache/dist.
+  Documentação isolada exige revisão de links/caminhos e git diff --check.
+- Push, tags e releases dependem de autorização na tarefa; uma autorização existente
+  não precisa ser pedida novamente. Aguarde CI aprovado antes de publicar a tag.
+- Não sobrescreva tags, não force push e não atualize dependências sem relação com o escopo.
+- Escolha versão pelo conjunto desde a última tag: major para quebra pública,
+  minor para funcionalidade compatível, patch para correção compatível.
+  Documentação e CI podem acompanhar a próxima release sem nova versão isolada.
+- Ao concluir, informe validação realmente executada, commits e situação de publicação.

@@ -1,0 +1,10 @@
+"""Entrada de linha de comando."""
+
+import argparse
+from importlib.metadata import version
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=[[ description | to_json ]])
+    parser.add_argument("--version", action="version", version=version("[[ distribution_name ]]"))
+    parser.parse_args()

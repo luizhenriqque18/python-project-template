@@ -1,0 +1,4 @@
+interface:
+  display_name: "Projetos Python"
+  short_description: "Criação e adoção incremental do padrão Python"
+  default_prompt: "Use $python-project-workflow para criar um projeto Python ou adotar o padrão em um projeto existente."

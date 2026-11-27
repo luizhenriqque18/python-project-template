@@ -1,0 +1,23 @@
+# Desenvolvimento e versões
+
+Implemente em etapas, valide o comportamento afetado, atualize a documentação e
+registre um commit por melhoria lógica. Preserve regras locais do projeto.
+
+Antes de publicar, execute lint, formatação, testes completos e construção do wheel.
+Explique a versão escolhida pelo conjunto desde a última tag: MAJOR para quebra
+pública, MINOR para recurso compatível e PATCH para correção compatível. Mudanças
+de documentação e CI podem aguardar a próxima versão.
+
+Com publicação autorizada, alinhe pyproject.toml, uv.lock, README e CHANGELOG;
+envie os commits, aguarde o CI do SHA enviado e publique uma tag anotada e a
+release correspondente. Não reescreva tags. Não publique sem pedido da tarefa.
+
+## Evolução do padrão
+
+A origem e a revisão do template ficam em .copier-answers.python-standard.yml.
+Não edite esse arquivo manualmente. Com Git limpo, confira as novas versões e use
+copier update --answers-file .copier-answers.python-standard.yml. Revise o diff,
+resolva eventuais conflitos e valide antes de registrar a atualização.
+
+A versão do template é independente da versão da aplicação. Mudanças internas de
+ferramentas não exigem, por si só, publicar uma versão nova do produto.

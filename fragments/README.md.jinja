@@ -1,0 +1,28 @@
+# [[ project_name ]] (v0.1.0)
+
+[[ description ]]
+
+Requer Python [[ python_version ]]+ e uv. Perfil: [[ profile ]].
+
+```sh
+uv lock
+uv sync --locked --extra dev
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest tests/
+uv build --wheel --out-dir .cache/dist
+```
+
+Versione uv.lock após a primeira resolução. {% if profile == 'cli' %}Execute com uv run [[ distribution_name ]].{% elif profile == 'api' %}Execute com uv run uvicorn [[ package_name ]].api:app --reload.{% endif %}
+
+A estrutura e os protocolos estão em CONTRIBUTING.md e AGENTS.md.
+Não adicione credenciais ou dados reais ao Git. Escolha uma licença antes de
+redistribuir o projeto; o template não escolhe uma licença para sua aplicação.
+{% if profile == 'ai' %}
+
+## Integrações com IA
+
+Escolha o provedor conforme a tarefa; este perfil não instala SDKs ou modelos.
+Isole a integração do fluxo de aplicação, use injeção para testar com provedores
+simulados e documente quais dados saem da máquina. Leia docs/ai.md antes de integrar.
+{% endif %}
