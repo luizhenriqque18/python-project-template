@@ -1,5 +1,11 @@
 # Histórico do template
 
+## 0.1.1 — 2026-11-26
+
+- Resolução do uv considera as plataformas escolhidas para o CI, evitando lockfiles
+  que selecionam dependências nativas sem wheel para o Windows ou Linux suportado.
+- Correção identificada ao adotar o padrão em um projeto existente com CUDA.
+
 ## 0.1.0 — 2026-11-26
 
 - Perfis base, CLI, API e IA, com uv, Ruff, pytest e workflow multiplataforma.

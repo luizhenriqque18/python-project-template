@@ -62,6 +62,9 @@ def test_profiles_render_valid_configuration(source, tmp_path, profile, mode):
     project = tomllib.loads((base / "pyproject.toml").read_text(encoding="utf-8"))
     assert project["project"]["name"] == "example-app"
     assert project["project"]["requires-python"] == ">=3.12"
+    required = project["tool"]["uv"]["required-environments"]
+    assert "sys_platform == 'win32' and platform_machine == 'AMD64'" in required
+    assert "sys_platform == 'linux' and platform_machine == 'x86_64'" in required
     workflow = yaml.load(
         (base / ".github/workflows/ci.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader
     )

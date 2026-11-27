@@ -42,6 +42,14 @@ addopts = "--basetemp=.cache/pytest-tmp -ra"
 
 [tool.uv]
 cache-dir = ".cache/uv"
+required-environments = [
+{% if ci_platform in ['both', 'windows-latest'] %}
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+{% endif %}
+{% if ci_platform in ['both', 'ubuntu-latest'] %}
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+{% endif %}
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/[[ package_name ]]"]

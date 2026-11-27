@@ -1,4 +1,4 @@
-# Python Project Template (v0.1.0)
+# Python Project Template (v0.1.1)
 
 Base Python reutilizável com Copier, uv, Ruff, pytest, GitHub Actions e protocolos
 para agentes. Projetos novos e adoção incremental usam modos distintos.
