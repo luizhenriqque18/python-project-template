@@ -44,9 +44,11 @@ addopts = "--basetemp=.cache/pytest-tmp -ra"
 cache-dir = ".cache/uv"
 required-environments = [
 {% if ci_platform in ['both', 'windows-latest'] %}
+    "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version > '[[ python_version ]]'",
     "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '[[ python_version ]]'",
 {% endif %}
 {% if ci_platform in ['both', 'ubuntu-latest'] %}
+    "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version > '[[ python_version ]]'",
     "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '[[ python_version ]]'",
 {% endif %}
 ]

@@ -65,6 +65,14 @@ def test_profiles_render_valid_configuration(source, tmp_path, profile, mode):
     assert project["project"]["requires-python"] == ">=3.12"
     required = project["tool"]["uv"]["required-environments"]
     assert (
+        "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version > '3.12'"
+        in required
+    )
+    assert (
+        "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version > '3.12'"
+        in required
+    )
+    assert (
         "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.12'"
         in required
     )
@@ -126,7 +134,8 @@ def test_adoption_preserves_existing_code_config_and_secrets(source, tmp_path):
         (destination / ".project-standard/pyproject.toml").read_text(encoding="utf-8")
     )
     assert project["tool"]["uv"]["required-environments"] == [
-        "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.10'"
+        "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version > '3.10'",
+        "sys_platform == 'win32' and platform_machine == 'AMD64' and python_version == '3.10'",
     ]
 
 

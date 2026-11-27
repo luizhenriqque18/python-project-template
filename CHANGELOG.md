@@ -4,7 +4,8 @@
 
 - Resolução do uv considera as plataformas escolhidas para o CI, evitando lockfiles
   que selecionam dependências nativas sem wheel para o Windows ou Linux
-  e o Python mínimo suportados.
+  e o Python mínimo suportados. A restrição de plataforma permanece ativa
+  também nas versões posteriores do Python.
 - Correção identificada ao adotar o padrão em um projeto existente com CUDA.
 - Arquivos gerados sem linhas vazias excedentes no fim, compatíveis com git diff --check.
   O teste de atualização agora verifica esse contrato antes de cada commit.
