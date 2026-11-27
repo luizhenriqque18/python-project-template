@@ -27,6 +27,7 @@ def initialize(path):
 
 def commit(path):
     git(path, "add", ".")
+    git(path, "diff", "--cached", "--check")
     git(path, "commit", "-m", "test snapshot")
 
 

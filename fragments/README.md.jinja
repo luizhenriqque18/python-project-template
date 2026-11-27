@@ -13,7 +13,7 @@ uv run pytest tests/
 uv build --wheel --out-dir .cache/dist
 ```
 
-Versione uv.lock após a primeira resolução. {% if profile == 'cli' %}Execute com uv run [[ distribution_name ]].{% elif profile == 'api' %}Execute com uv run uvicorn [[ package_name ]].api:app --reload.{% endif %}
+Versione uv.lock após a primeira resolução.{% if profile == 'cli' %} Execute com uv run [[ distribution_name ]].{% elif profile == 'api' %} Execute com uv run uvicorn [[ package_name ]].api:app --reload.{% endif %}
 
 A estrutura e os protocolos estão em CONTRIBUTING.md e AGENTS.md.
 Não adicione credenciais ou dados reais ao Git. Escolha uma licença antes de

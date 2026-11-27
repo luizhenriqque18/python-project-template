@@ -6,6 +6,8 @@
   que selecionam dependências nativas sem wheel para o Windows ou Linux
   e o Python mínimo suportados.
 - Correção identificada ao adotar o padrão em um projeto existente com CUDA.
+- Arquivos gerados sem linhas vazias excedentes no fim, compatíveis com git diff --check.
+  O teste de atualização agora verifica esse contrato antes de cada commit.
 
 ## 0.1.0 — 2026-11-26
 
